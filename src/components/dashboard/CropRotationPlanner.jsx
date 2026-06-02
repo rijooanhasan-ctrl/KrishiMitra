@@ -117,9 +117,6 @@ export function CropRotationPlanner({ profile }) {
               }`}
             >
               <span className="text-[10px] font-black leading-tight block">{rot.crop}</span>
-              <span className="text-[9px] font-bold text-brand-leaf mt-1">
-                +₹{(rot.profit / 1000).toFixed(0)}k/Ac
-              </span>
             </button>
           ))}
         </div>

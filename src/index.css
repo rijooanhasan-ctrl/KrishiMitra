@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Apply basic theme styling and touch targets */
+body {
+  background-color: #F9FBF7;
+  color: #0B150C;
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Custom scrollbar rules for smooth horizontal touch screens swipe logs */
+.scrollbar-thin::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* High contrast inputs outline styles on focus state */
+input:focus, select:focus, textarea:focus {
+  border-color: #15803d !important;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15) !important;
+  outline: none;
+}
+
+/* Custom colors definitions from our palette */
+.text-brand-forest { color: #1E3F20; }
+.text-brand-leaf { color: #15803d; }
+.text-brand-clay { color: #B45309; }
+.text-brand-sky { color: #0284c7; }
+.text-brand-dark { color: #0B150C; }
+
+.bg-brand-forest { background-color: #1E3F20; }
+.bg-brand-leaf { background-color: #15803d; }
+.bg-brand-clay { background-color: #B45309; }
+.bg-brand-sky { background-color: #0284c7; }
+.bg-brand-cream { background-color: #F9FBF7; }
+.bg-brand-cardBg { background-color: #FFFFFF; }
+.bg-brand-lightgreen { background-color: #e8f5e9; }
+
+.border-brand-forest { border-color: #1E3F20; }
+.border-brand-leaf { border-color: #15803d; }
+.border-brand-clay { border-color: #B45309; }
+
+/* Fade in simple keyframe animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── Google Translate UI Overrides & Styling Cleanup ───────────────────────── */
+/* Hide the top translation banner and control frames */
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+.goog-te-banner,
+.goog-te-balloon-frame {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Force body position to top, overriding inline style offsets set by Google Translate */
+body {
+  top: 0px !important;
+  position: static !important;
+}
+
+/* Hide the ugly hover popup showing the original English text */
+#goog-gt-tt,
+.goog-tooltip,
+.goog-tooltip:hover,
+.goog-te-balloon-active {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Clear any yellow text highlighting added to translated words */
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+

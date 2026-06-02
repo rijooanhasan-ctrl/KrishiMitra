@@ -8,7 +8,7 @@ import { useGovtSchemes } from './hooks/useGovtSchemes';
 // Components imports
 import { OnboardingFlow } from './components/onboarding/OnboardingFlow';
 import { WeatherWidget } from './components/dashboard/WeatherWidget';
-import { MarketTrends } from './components/dashboard/MarketTrends';
+import { CropRotationPlanner } from './components/dashboard/CropRotationPlanner';
 import { IrrigationTimer } from './components/dashboard/IrrigationTimer';
 import { YearlyAnalytics } from './components/analytics/YearlyAnalytics';
 import { AIAssistant } from './components/ai/AIAssistant';
@@ -150,14 +150,9 @@ export function App() {
               <IrrigationTimer irrigationData={irrigation} />
             </div>
 
-            {/* Lower Widgets row - Market Trends stretched to full-width for spacious charts */}
+            {/* Lower Widgets row - Restorative Crop Rotation Planner & Advisor */}
             <div className="w-full">
-              <MarketTrends
-                marketTrendsData={marketTrends}
-                defaultCrop={profile?.crops?.[0] || 'Wheat'}
-                syncStatus={syncStatus}
-                lastSynced={lastSynced}
-              />
+              <CropRotationPlanner profile={profile} />
             </div>
           </div>
         );
